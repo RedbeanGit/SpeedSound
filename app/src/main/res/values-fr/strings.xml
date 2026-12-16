@@ -23,8 +23,31 @@
     <string name="hint_max_volume">Volume maximal que l\'app peut atteindre</string>
 
     <!-- Notification -->
-    <string name="notif_title">SpeedSound actif</string>
+    <string name="notif_title">SpeedSound</string>
     <string name="notif_starting">Démarrage…</string>
     <string name="notif_channel_desc">Contrôle du volume selon la vitesse GPS</string>
     <string name="notif_status">%1$.1f km/h • Volume : %2$d%%</string>
+
+    <string name="notif_waiting">Armé – en attente de %1$s</string>
+    <string name="notif_paused">En pause – reprend à la reconnexion du casque</string>
+    <string name="notif_stop">Arrêter</string>
+
+    <!-- Carte contrôle par casque -->
+    <string name="headset_title">Contrôle par casque</string>
+    <string name="headset_none">Aucun casque sélectionné</string>
+    <string name="headset_choose">Choisir</string>
+    <string name="headset_not_paired">%1$s (n\'est plus appairé)</string>
+    <string name="headset_dialog_title">Choisir le casque</string>
+    <string name="headset_dialog_none">Aucun (désactiver)</string>
+    <string name="headset_dialog_empty">Aucun appareil Bluetooth appairé. Appairez d\'abord votre casque dans les réglages Android.</string>
+    <string name="headset_permission_needed">La permission Bluetooth est nécessaire pour lister les appareils appairés.</string>
+    <string name="label_arm">Démarrer avec le casque</string>
+    <string name="hint_arm">Le contrôle automatique démarre quand le casque choisi se connecte et s\'arrête quand il se déconnecte.</string>
+    <string name="arm_status_not_armed">Non armé</string>
+    <string name="arm_status_no_headset">Choisissez un casque pour activer</string>
+    <string name="arm_status_not_running">Arrêté</string>
+    <string name="arm_status_waiting">En attente du casque</string>
+    <string name="arm_status_connected">Casque connecté, actif</string>
+    <string name="arm_status_manual">En attente du casque (contrôle manuel activé)</string>
+    <string name="arm_status_paused">En pause : désactivé alors que le casque est connecté</string>
 </resources>

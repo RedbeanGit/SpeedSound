@@ -105,4 +105,60 @@ class SettingsRepositoryTest {
         settings.sensitivity = 0.8f
         assertEquals(0.8f, settings.sensitivity, 0.001f)
     }
+
+    // ── Headset auto-control ───────────────────────────────────────────────
+
+    @Test
+    fun `default headset address and name are null`() {
+        assertNull(settings.headsetAddress)
+        assertNull(settings.headsetName)
+    }
+
+    @Test
+    fun `default autoArmed is false`() {
+        assertFalse(settings.autoArmed)
+    }
+
+    @Test
+    fun `headset address and name are persisted`() {
+        settings.headsetAddress = "AA:BB:CC:DD:EE:FF"
+        settings.headsetName = "Test Headset"
+        assertEquals("AA:BB:CC:DD:EE:FF", settings.headsetAddress)
+        assertEquals("Test Headset", settings.headsetName)
+    }
+
+    @Test
+    fun `headset values survive a new repository instance`() {
+        settings.headsetAddress = "AA:BB:CC:DD:EE:FF"
+        settings.headsetName = "Test Headset"
+        val reopened = SettingsRepository(ApplicationProvider.getApplicationContext())
+        assertEquals("AA:BB:CC:DD:EE:FF", reopened.headsetAddress)
+        assertEquals("Test Headset", reopened.headsetName)
+    }
+
+    @Test
+    fun `setting headset address to null removes it`() {
+        settings.headsetAddress = "AA:BB:CC:DD:EE:FF"
+        settings.headsetAddress = null
+        assertNull(settings.headsetAddress)
+    }
+
+    @Test
+    fun `clearHeadset removes address and name but keeps armed preference`() {
+        settings.headsetAddress = "AA:BB:CC:DD:EE:FF"
+        settings.headsetName = "Test Headset"
+        settings.autoArmed = true
+        settings.clearHeadset()
+        assertNull(settings.headsetAddress)
+        assertNull(settings.headsetName)
+        assertTrue(settings.autoArmed)
+    }
+
+    @Test
+    fun `autoArmed toggle is persisted`() {
+        settings.autoArmed = true
+        assertTrue(settings.autoArmed)
+        settings.autoArmed = false
+        assertFalse(settings.autoArmed)
+    }
 }

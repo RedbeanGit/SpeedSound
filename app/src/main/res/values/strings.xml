@@ -23,9 +23,32 @@
     <string name="hint_max_volume">Maximum volume the app can reach</string>
 
     <!-- Notification -->
-    <string name="notif_title">SpeedSound active</string>
+    <string name="notif_title">SpeedSound</string>
     <string name="notif_starting">Starting…</string>
     <string name="notif_channel_desc">GPS speed-based volume control</string>
     <string name="notif_status">%1$.1f km/h • Volume: %2$d%%</string>
+
+    <string name="notif_waiting">Armed – waiting for %1$s</string>
+    <string name="notif_paused">Paused – resumes when the headset reconnects</string>
+    <string name="notif_stop">Stop</string>
+
+    <!-- Headset auto-control card -->
+    <string name="headset_title">Headset auto-control</string>
+    <string name="headset_none">No headset selected</string>
+    <string name="headset_choose">Choose</string>
+    <string name="headset_not_paired">%1$s (no longer paired)</string>
+    <string name="headset_dialog_title">Choose headset</string>
+    <string name="headset_dialog_none">None (disable)</string>
+    <string name="headset_dialog_empty">No paired Bluetooth devices found. Pair your headset in Android settings first.</string>
+    <string name="headset_permission_needed">Bluetooth permission is needed to list paired devices.</string>
+    <string name="label_arm">Start with headset</string>
+    <string name="hint_arm">Automatic control starts when the chosen headset connects and stops when it disconnects.</string>
+    <string name="arm_status_not_armed">Not armed</string>
+    <string name="arm_status_no_headset">Choose a headset to enable</string>
+    <string name="arm_status_not_running">Not running</string>
+    <string name="arm_status_waiting">Waiting for headset</string>
+    <string name="arm_status_connected">Headset connected, active</string>
+    <string name="arm_status_manual">Waiting for headset (manual control on)</string>
+    <string name="arm_status_paused">Paused: switched off while the headset is connected</string>
 </resources>
 

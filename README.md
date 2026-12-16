@@ -25,8 +25,18 @@ Speed  50 km/h  →  Max volume  (e.g. 100 %)
 - **Asymmetric ramp** — instant volume rise, smooth fade (~12 s for full range)
 - **GPS smoothing** — 2-reading rolling average to absorb GPS jitter
 - **Smart min-volume default** — auto-set on first launch (current volume − 20 %)
+- **Headset auto-control** — pick a Bluetooth headset; speed control starts when it connects and stops when it disconnects
 - **Fully configurable** — sensitivity, reference speed, min/max volume
 - **Material You design** — supports Android 8.0+ (API 26)
+
+## Headset auto-control
+
+Choose your Bluetooth headset (or helmet intercom) and switch on **Start with headset**. Speed control then starts when the headset connects and stops 5 seconds after it disconnects. GPS is only used while the headset is connected.
+
+- **Manual switch** — turning **Automatic control** on forces it on regardless of the headset. Turning it off while the headset is connected pauses it until the headset next connects.
+- **Stop** — the notification's **Stop** button stops the service completely. The *Start with headset* setting is kept, and the service arms itself again the next time you open the app.
+- **After a restart** — the armed service is not restarted automatically after a reboot or if Android stops it. Open the app once to arm it again.
+- **Permissions** — Bluetooth permission is needed to list paired devices and see connections, in addition to location and notifications.
 
 ## Screenshots
 
@@ -56,15 +66,18 @@ Open the project in Android Studio and click **Run ▶**.
 |---|---|
 | `ACCESS_FINE_LOCATION` | Read GPS speed |
 | `POST_NOTIFICATIONS` | Show the persistent status notification (Android 13+) |
+| `BLUETOOTH_CONNECT` | List paired devices and detect the chosen headset connecting (Android 12+) |
+| `BLUETOOTH` | Same purpose on Android 11 and older |
 | `FOREGROUND_SERVICE` | Run as a background service |
 | `FOREGROUND_SERVICE_LOCATION` | Service type declaration (Android 14+) |
 
 ## Architecture
 
 ```
-app/src/main/java/com/speedsound/
-├── MainActivity.kt          # UI — sliders, toggle, live stats
-├── SpeedVolumeService.kt    # Foreground Service — GPS → AudioManager
+app/src/main/java/fr/redbean/speedsound/
+├── MainActivity.kt          # UI — sliders, toggle, headset picker, live stats
+├── SpeedVolumeService.kt    # Foreground Service — GPS → AudioManager, headset watching
+├── AutoControlState.kt      # Pure logic: when should automatic control run?
 ├── VolumeMapper.kt          # Pure logic: speed → volume fraction
 └── SettingsRepository.kt    # SharedPreferences wrapper
 ```
@@ -128,8 +141,18 @@ Vitesse 50 km/h →  Volume max  (ex : 100 %)
 - **Réactivité asymétrique** — montée de volume immédiate, descente douce (~12 s plage complète)
 - **Lissage GPS** — moyenne glissante sur 2 mesures pour absorber les sautes GPS
 - **Volume min intelligent** — initialisé automatiquement au premier lancement (volume actuel − 20 %)
+- **Contrôle par casque** — choisis un casque Bluetooth ; le contrôle de la vitesse démarre à sa connexion et s'arrête à sa déconnexion
 - **Tout configurable** : sensibilité, vitesse max, volume min/max
 - **Design Material You** — compatible Android 8.0+ (API 26)
+
+## Contrôle par casque
+
+Choisis ton casque Bluetooth (ou interphone de casque) et active **Démarrer avec le casque**. Le contrôle de la vitesse démarre alors quand le casque se connecte et s'arrête 5 secondes après sa déconnexion. Le GPS n'est utilisé que pendant que le casque est connecté.
+
+- **Interrupteur manuel** — activer **Contrôle automatique** force le contrôle quel que soit le casque. Le désactiver alors que le casque est connecté met en pause jusqu'à la prochaine connexion du casque.
+- **Arrêter** — le bouton **Arrêter** de la notification arrête complètement le service. Le réglage *Démarrer avec le casque* est conservé et le service se réarme à la prochaine ouverture de l'app.
+- **Après un redémarrage** — le service armé n'est pas relancé automatiquement après un redémarrage ou si Android l'arrête. Ouvre l'app une fois pour le réarmer.
+- **Permissions** — la permission Bluetooth est nécessaire pour lister les appareils appairés et détecter les connexions, en plus de la localisation et des notifications.
 
 ## Captures d'écran
 
@@ -159,14 +182,17 @@ Ouvre le projet dans Android Studio et clique sur **Run ▶**.
 | ----------------------------- | ----------------------------- |
 | `ACCESS_FINE_LOCATION`        | Lecture de la vitesse GPS     |
 | `FOREGROUND_SERVICE`          | Service en arrière-plan       |
+| `BLUETOOTH_CONNECT`           | Lister les appareils appairés et détecter la connexion du casque (Android 12+) |
+| `BLUETOOTH`                   | Même usage sur Android 11 et antérieur |
 | `FOREGROUND_SERVICE_LOCATION` | Type du service (Android 14+) |
 
 ## Architecture
 
 ```
-app/src/main/java/com/speedsound/
-├── MainActivity.kt          # UI — sliders, toggle, stats live
-├── SpeedVolumeService.kt    # Foreground Service — GPS → AudioManager
+app/src/main/java/fr/redbean/speedsound/
+├── MainActivity.kt          # UI — sliders, toggle, choix du casque, stats live
+├── SpeedVolumeService.kt    # Foreground Service — GPS → AudioManager, suivi du casque
+├── AutoControlState.kt      # Logique pure : quand le contrôle automatique doit-il tourner ?
 ├── VolumeMapper.kt          # Logique pure : vitesse → fraction de volume
 └── SettingsRepository.kt    # SharedPreferences wrapper
 ```
